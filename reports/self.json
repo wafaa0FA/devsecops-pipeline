@@ -1,0 +1,98 @@
+{
+  "name": "self",
+  "root": "19-devsecops-pipeline",
+  "date": "2026-12-04",
+  "stages": [
+    {
+      "stage": "lint",
+      "status": "pass",
+      "detail": "0 finding(s)"
+    },
+    {
+      "stage": "secrets",
+      "status": "warn",
+      "detail": "1 finding(s)"
+    },
+    {
+      "stage": "sast",
+      "status": "pass",
+      "detail": "0 finding(s)"
+    },
+    {
+      "stage": "iac",
+      "status": "pass",
+      "detail": "0 finding(s)"
+    },
+    {
+      "stage": "dependency_pinning",
+      "status": "warn",
+      "detail": "4 finding(s)"
+    },
+    {
+      "stage": "tests",
+      "status": "pass",
+      "detail": "17 passed, 1 skipped in 1.88s"
+    },
+    {
+      "stage": "dependency_audit",
+      "status": "skipped",
+      "detail": "skipped by option"
+    },
+    {
+      "stage": "sbom",
+      "status": "pass",
+      "detail": "2 pinned component(s)"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "SEC-004",
+      "severity": "medium",
+      "path": "tests/test_checks.py",
+      "line": 39,
+      "message": "possible secret: credential assigned a literal value",
+      "fingerprint": "SEC-004:tests/test_checks.py"
+    },
+    {
+      "rule": "DEP-001",
+      "severity": "low",
+      "path": "requirements-dev.txt",
+      "line": 2,
+      "message": "'pytest>=8' allows any newer version; pin with ==",
+      "fingerprint": "DEP-001:requirements-dev.txt"
+    },
+    {
+      "rule": "DEP-002",
+      "severity": "medium",
+      "path": "requirements-dev.txt",
+      "line": 3,
+      "message": "'pip-audit' is unpinned",
+      "fingerprint": "DEP-002:requirements-dev.txt"
+    },
+    {
+      "rule": "DEP-001",
+      "severity": "low",
+      "path": "requirements-dev.txt",
+      "line": 4,
+      "message": "'playwright>=1.45' allows any newer version; pin with ==",
+      "fingerprint": "DEP-001:requirements-dev.txt"
+    },
+    {
+      "rule": "DEP-001",
+      "severity": "low",
+      "path": "requirements.txt",
+      "line": 1,
+      "message": "'pydantic>=2.7,<3' allows any newer version; pin with ==",
+      "fingerprint": "DEP-001:requirements.txt"
+    }
+  ],
+  "waived": [],
+  "blocking": [],
+  "gate": "pass",
+  "counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 2,
+    "low": 3
+  }
+}

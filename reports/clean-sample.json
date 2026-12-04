@@ -1,0 +1,57 @@
+{
+  "name": "clean-sample",
+  "root": "clean_app",
+  "date": "2026-12-04",
+  "stages": [
+    {
+      "stage": "lint",
+      "status": "pass",
+      "detail": "0 finding(s)"
+    },
+    {
+      "stage": "secrets",
+      "status": "pass",
+      "detail": "0 finding(s)"
+    },
+    {
+      "stage": "sast",
+      "status": "pass",
+      "detail": "0 finding(s)"
+    },
+    {
+      "stage": "iac",
+      "status": "pass",
+      "detail": "0 finding(s)"
+    },
+    {
+      "stage": "dependency_pinning",
+      "status": "pass",
+      "detail": "0 finding(s)"
+    },
+    {
+      "stage": "tests",
+      "status": "pass",
+      "detail": "2 passed in 0.11s"
+    },
+    {
+      "stage": "dependency_audit",
+      "status": "pass",
+      "detail": "0 known vulnerabilities"
+    },
+    {
+      "stage": "sbom",
+      "status": "pass",
+      "detail": "2 pinned components"
+    }
+  ],
+  "findings": [],
+  "waived": [],
+  "blocking": [],
+  "gate": "pass",
+  "counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  }
+}

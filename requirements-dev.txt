@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+pip-audit
+playwright>=1.45

@@ -1,0 +1,243 @@
+{
+  "name": "vulnerable-sample",
+  "root": "vulnerable_app",
+  "date": "2026-12-04",
+  "stages": [
+    {
+      "stage": "lint",
+      "status": "pass",
+      "detail": "0 finding(s)"
+    },
+    {
+      "stage": "secrets",
+      "status": "fail",
+      "detail": "1 finding(s)"
+    },
+    {
+      "stage": "sast",
+      "status": "fail",
+      "detail": "5 finding(s)"
+    },
+    {
+      "stage": "iac",
+      "status": "fail",
+      "detail": "4 finding(s)"
+    },
+    {
+      "stage": "dependency_pinning",
+      "status": "warn",
+      "detail": "2 finding(s)"
+    },
+    {
+      "stage": "tests",
+      "status": "skipped",
+      "detail": "no test_*.py files found"
+    },
+    {
+      "stage": "dependency_audit",
+      "status": "fail",
+      "detail": "2 known vulnerabilities"
+    },
+    {
+      "stage": "sbom",
+      "status": "pass",
+      "detail": "1 pinned component(s)"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "SEC-003",
+      "severity": "high",
+      "path": "app.py",
+      "line": 8,
+      "message": "possible secret: GitHub token format",
+      "fingerprint": "SEC-003:app.py"
+    },
+    {
+      "rule": "SAST-002",
+      "severity": "high",
+      "path": "app.py",
+      "line": 12,
+      "message": "subprocess.run(shell=True) passes text to a shell",
+      "fingerprint": "SAST-002:app.py"
+    },
+    {
+      "rule": "SAST-003",
+      "severity": "high",
+      "path": "app.py",
+      "line": 16,
+      "message": "pickle.loads() can execute code from untrusted data",
+      "fingerprint": "SAST-003:app.py"
+    },
+    {
+      "rule": "SAST-004",
+      "severity": "high",
+      "path": "app.py",
+      "line": 20,
+      "message": "yaml.load() without SafeLoader",
+      "fingerprint": "SAST-004:app.py"
+    },
+    {
+      "rule": "SAST-001",
+      "severity": "high",
+      "path": "app.py",
+      "line": 24,
+      "message": "eval() runs arbitrary code",
+      "fingerprint": "SAST-001:app.py"
+    },
+    {
+      "rule": "SAST-005",
+      "severity": "high",
+      "path": "app.py",
+      "line": 28,
+      "message": "TLS certificate verification disabled",
+      "fingerprint": "SAST-005:app.py"
+    },
+    {
+      "rule": "IAC-001",
+      "severity": "medium",
+      "path": "Dockerfile",
+      "line": 1,
+      "message": "base image 'python:latest' is not pinned to a version",
+      "fingerprint": "IAC-001:Dockerfile"
+    },
+    {
+      "rule": "IAC-002",
+      "severity": "medium",
+      "path": "Dockerfile",
+      "line": 2,
+      "message": "ADD fetches a remote URL at build time; use COPY or a checked download",
+      "fingerprint": "IAC-002:Dockerfile"
+    },
+    {
+      "rule": "IAC-003",
+      "severity": "high",
+      "path": "Dockerfile",
+      "line": 3,
+      "message": "secret-like value set with ENV is stored in the image",
+      "fingerprint": "IAC-003:Dockerfile"
+    },
+    {
+      "rule": "IAC-004",
+      "severity": "medium",
+      "path": "Dockerfile",
+      "line": 1,
+      "message": "no non-root USER set; the container runs as root",
+      "fingerprint": "IAC-004:Dockerfile"
+    },
+    {
+      "rule": "DEP-001",
+      "severity": "low",
+      "path": "requirements.txt",
+      "line": 1,
+      "message": "'requests>=2.0' allows any newer version; pin with ==",
+      "fingerprint": "DEP-001:requirements.txt"
+    },
+    {
+      "rule": "DEP-002",
+      "severity": "medium",
+      "path": "requirements.txt",
+      "line": 2,
+      "message": "'pyyaml' is unpinned",
+      "fingerprint": "DEP-002:requirements.txt"
+    },
+    {
+      "rule": "DEP-100",
+      "severity": "high",
+      "path": "requirements.txt",
+      "line": 0,
+      "message": "flask 1.0.2 has PYSEC-2023-62: fixed in 2.2.5, 2.3.2",
+      "fingerprint": "DEP-100:requirements.txt"
+    },
+    {
+      "rule": "DEP-100",
+      "severity": "high",
+      "path": "requirements.txt",
+      "line": 0,
+      "message": "flask 1.0.2 has PYSEC-2026-2151: fixed in 3.1.3",
+      "fingerprint": "DEP-100:requirements.txt"
+    }
+  ],
+  "waived": [],
+  "blocking": [
+    {
+      "rule": "SEC-003",
+      "severity": "high",
+      "path": "app.py",
+      "line": 8,
+      "message": "possible secret: GitHub token format",
+      "fingerprint": "SEC-003:app.py"
+    },
+    {
+      "rule": "SAST-002",
+      "severity": "high",
+      "path": "app.py",
+      "line": 12,
+      "message": "subprocess.run(shell=True) passes text to a shell",
+      "fingerprint": "SAST-002:app.py"
+    },
+    {
+      "rule": "SAST-003",
+      "severity": "high",
+      "path": "app.py",
+      "line": 16,
+      "message": "pickle.loads() can execute code from untrusted data",
+      "fingerprint": "SAST-003:app.py"
+    },
+    {
+      "rule": "SAST-004",
+      "severity": "high",
+      "path": "app.py",
+      "line": 20,
+      "message": "yaml.load() without SafeLoader",
+      "fingerprint": "SAST-004:app.py"
+    },
+    {
+      "rule": "SAST-001",
+      "severity": "high",
+      "path": "app.py",
+      "line": 24,
+      "message": "eval() runs arbitrary code",
+      "fingerprint": "SAST-001:app.py"
+    },
+    {
+      "rule": "SAST-005",
+      "severity": "high",
+      "path": "app.py",
+      "line": 28,
+      "message": "TLS certificate verification disabled",
+      "fingerprint": "SAST-005:app.py"
+    },
+    {
+      "rule": "IAC-003",
+      "severity": "high",
+      "path": "Dockerfile",
+      "line": 3,
+      "message": "secret-like value set with ENV is stored in the image",
+      "fingerprint": "IAC-003:Dockerfile"
+    },
+    {
+      "rule": "DEP-100",
+      "severity": "high",
+      "path": "requirements.txt",
+      "line": 0,
+      "message": "flask 1.0.2 has PYSEC-2023-62: fixed in 2.2.5, 2.3.2",
+      "fingerprint": "DEP-100:requirements.txt"
+    },
+    {
+      "rule": "DEP-100",
+      "severity": "high",
+      "path": "requirements.txt",
+      "line": 0,
+      "message": "flask 1.0.2 has PYSEC-2026-2151: fixed in 3.1.3",
+      "fingerprint": "DEP-100:requirements.txt"
+    }
+  ],
+  "gate": "fail",
+  "counts": {
+    "critical": 0,
+    "high": 9,
+    "medium": 4,
+    "low": 1
+  }
+}

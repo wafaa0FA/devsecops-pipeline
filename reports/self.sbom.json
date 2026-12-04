@@ -1,0 +1,17 @@
+{
+  "bomFormat": "CycloneDX-like",
+  "specVersion": "1.5-minimal",
+  "components": [
+    {
+      "name": "httpx",
+      "version": "0.27.2",
+      "source": "samples/clean_app/requirements.txt"
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.2",
+      "source": "samples/clean_app/requirements.txt"
+    }
+  ],
+  "note": "Components are the pinned requirements found in the repository, not a full transitive tree."
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Pipeline report</title>
+<style>
+body { font:15px/1.5 system-ui, sans-serif; margin:0; padding:16px; color:#1d2330; background:#f6f7f9; }
+h1 { font-size:1.3rem; } h2 { font-size:1.05rem; margin-top:22px; }
+.tw { overflow-x:auto; max-width:100%; background:#fff; border:1px solid #9aa3b2; border-radius:8px; padding:8px; }
+table { width:100%; border-collapse:collapse; font-size:.86rem; }
+th, td { text-align:left; padding:4px 6px; border-bottom:1px solid #d5d9e0; vertical-align:top; overflow-wrap:anywhere; }
+.gate-pass, .pass { color:#3f6212; font-weight:600; } .gate-fail, .fail, .critical, .high { color:#b42318; font-weight:600; }
+.medium { color:#b45309; font-weight:600; } .error, .incomplete { color:#8b1a1a; font-weight:600; } .skipped, .low { color:#5b6475; }
+code { font-size:.8rem; overflow-wrap:anywhere; }
+</style></head><body>
+<h1>Pipeline report: clean-sample</h1>
+<p>Date 2026-12-04. Gate: <span class="gate-pass">pass</span>. Blocking findings: 0. Waived: 0.</p>
+<h2>Stages</h2><div class="tw"><table><thead><tr><th>Stage</th><th>Status</th><th>Detail</th></tr></thead><tbody><tr><td>lint</td><td class='pass'>pass</td><td>0 finding(s)</td></tr><tr><td>secrets</td><td class='pass'>pass</td><td>0 finding(s)</td></tr><tr><td>sast</td><td class='pass'>pass</td><td>0 finding(s)</td></tr><tr><td>iac</td><td class='pass'>pass</td><td>0 finding(s)</td></tr><tr><td>dependency_pinning</td><td class='pass'>pass</td><td>0 finding(s)</td></tr><tr><td>tests</td><td class='pass'>pass</td><td>2 passed in 0.11s</td></tr><tr><td>dependency_audit</td><td class='pass'>pass</td><td>0 known vulnerabilities</td></tr><tr><td>sbom</td><td class='pass'>pass</td><td>2 pinned components</td></tr></tbody></table></div>
+<h2>Findings</h2><div class="tw"><table><thead><tr><th>Severity</th><th>Rule</th><th>Location</th><th>Message</th></tr></thead><tbody><tr><td colspan=4>None</td></tr></tbody></table></div>
+</body></html>

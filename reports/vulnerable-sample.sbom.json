@@ -1,0 +1,12 @@
+{
+  "bomFormat": "CycloneDX-like",
+  "specVersion": "1.5-minimal",
+  "components": [
+    {
+      "name": "flask",
+      "version": "1.0.2",
+      "source": "requirements.txt"
+    }
+  ],
+  "note": "Components are the pinned requirements found in the repository, not a full transitive tree."
+}

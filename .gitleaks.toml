@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Intentionally weak sample app used to test the pipeline; its token is a fake example."
+paths = ["""samples/vulnerable_app/.*"""]
